@@ -1,0 +1,13 @@
+.gradle/
+.idea/
+/build/
+/desktop/build/
+/mobile/build/
+**/build/
+native-audio-helper/bin/
+native-audio-helper/obj/
+local.properties
+*.iml
+*.apk
+*.aab
+*.log
