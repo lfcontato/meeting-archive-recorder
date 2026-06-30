@@ -1,9 +1,11 @@
 .gradle/
 .idea/
-/build/
-/desktop/build/
-/mobile/build/
-**/build/
+/build/*
+/desktop/build/*
+/mobile/build/*
+!/desktop/build/libs/
+/desktop/build/libs/*
+!/desktop/build/libs/MeetingArchiveRecorder.jar
 native-audio-helper/bin/
 native-audio-helper/obj/
 local.properties
