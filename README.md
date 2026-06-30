@@ -10,7 +10,8 @@ Base de aplicativo para gravar tela e audio em:
 
 Para usar no Windows, baixe o build da aplicacao desktop e execute o atalho `run-windows.bat`.
 
-- Arquivo principal: `desktop/build/libs/MeetingArchiveRecorder.jar`
+- Pasta do arquivo: [desktop/build/libs/](desktop/build/libs/)
+- Arquivo principal: [MeetingArchiveRecorder.jar](desktop/build/libs/MeetingArchiveRecorder.jar)
 - Atalho de abertura: `run-windows.bat`
 - Requisito: Java 17+ instalado no Windows
 
