@@ -60,6 +60,11 @@ data class DiagnosticRecordingResult(
 )
 
 class FfmpegDesktopRecorder {
+    private companion object {
+        const val SYSTEM_AUDIO_GAIN = 1.10
+        const val MICROPHONE_AUDIO_GAIN = 1.20
+    }
+
     private data class Session(
         val config: DesktopRecordingConfig,
         val finalFile: File,
@@ -493,15 +498,23 @@ class FfmpegDesktopRecorder {
             systemAudio != null && microphoneAudio != null -> {
                 command += listOf(
                     "-filter_complex",
-                    "[1:a][2:a]amix=inputs=2:duration=longest[a]"
+                    "[1:a]volume=$SYSTEM_AUDIO_GAIN[system];[2:a]volume=$MICROPHONE_AUDIO_GAIN[microphone];[system][microphone]amix=inputs=2:duration=longest:normalize=0[a]"
                 )
                 command += listOf("-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k")
             }
             systemAudio != null -> {
-                command += listOf("-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k")
+                command += listOf(
+                    "-filter_complex",
+                    "[1:a]volume=$SYSTEM_AUDIO_GAIN[a]"
+                )
+                command += listOf("-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k")
             }
             microphoneAudio != null -> {
-                command += listOf("-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k")
+                command += listOf(
+                    "-filter_complex",
+                    "[1:a]volume=$MICROPHONE_AUDIO_GAIN[a]"
+                )
+                command += listOf("-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k")
             }
         }
 
